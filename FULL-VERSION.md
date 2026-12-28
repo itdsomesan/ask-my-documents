@@ -2,16 +2,18 @@
 
 The project you can download here is the small version. This page explains the big one: a laptop that looks after the documents of someone who works with manuals and rules every day.
 
-It isn't here to download, because it was made for one person and works with private documents. There are no names, addresses or real files on this page.
+It isn't here to download, because it was made for one person and works with private documents. There are no names, addresses or real files on this page. The grey boxes in the pictures cover private details.
 
 ## Who does what
 
 | Who | Job |
 |---|---|
 | **The user** | Asks questions, adds files, checks documents, asks for new features. Has no access to the setup |
-| **The assistant** | An AI in the user's chat page. Answers from the files and does office work |
+| **Bob, the assistant** | An AI in the user's chat page. Answers from the files and does office work |
 | **Tom, the IT agent** | A second AI, running on Hermes Agent. Looks after the laptop, answers tickets and builds new features |
 | **Me** | I approve, test and have the last word, in Tom's Telegram chat on my phone |
+
+![A request goes from Bob to Tom, then to me for approval, then back to Tom](screenshots/full-version/how-a-request-works.png)
 
 ## Why the user has no access to the setup
 
@@ -43,6 +45,8 @@ One page in the browser, on a computer or a phone:
 - **To-do list and reminders.** The user and the assistant share them.
 - **News.** A message on the page when a ticket is finished or the system needs a restart.
 
+![The chat page, with the folders on the left and a to-do request](screenshots/full-version/chat.png)
+
 ## How a file gets in
 
 1. The user drops a file in the inbox.
@@ -72,6 +76,8 @@ flowchart TD
 - If Tom is down, the ticket still reaches me.
 - Fixing a tool I already approved doesn't need a new yes, as long as it gets no extra rights.
 
+![The list of finished tickets](screenshots/full-version/tickets.png)
+
 ## How a new feature is built
 
 1. Tom writes a small program in a locked box: no internet, no passwords, and only a copy of the file it needs.
@@ -97,6 +103,10 @@ One example is a tool that takes pictures out of documents and puts them in a Wo
 ## How it's kept safe
 
 - **Two sign-ins from outside:** one at Cloudflare, then another on the page. After three wrong tries it locks and tells me.
+| First sign-in, at Cloudflare | Second sign-in, on the page |
+|---|---|
+| ![Cloudflare asks for an email and sends a code](screenshots/full-version/first-sign-in.png) | ![The page asks for a password](screenshots/full-version/second-sign-in.png) |
+
 - **The most private folder** needs its own password.
 - **Approvals only count from me.** The buttons are handled by a plain script, not by an AI, so no AI can press them.
 - **New tools run in a locked box** without internet.
@@ -106,6 +116,14 @@ One example is a tool that takes pictures out of documents and puts them in a Wo
 - **Backups every night,** also to a second machine.
 
 ## Everything it's built with
+
+The CasaOS home screen, with a tile for each app:
+
+![CasaOS with Hermes, n8n, Ollama, Approvals, Documentation and Insights](screenshots/full-version/home-screen.png)
+
+Bob in n8n. Each circle is something it can do:
+
+![The assistant in n8n with its tools](screenshots/full-version/assistant-in-n8n.png)
 
 | Part | Tools |
 |---|---|
