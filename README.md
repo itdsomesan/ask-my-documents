@@ -72,34 +72,30 @@ The web page with the real answers is separate. It only shows the three made-up 
 
 ## The full version I built
 
-I built the full version on a laptop, for someone who works with a lot of manuals and rules every day.
+I built the full version on a laptop, for someone who works with a lot of manuals and rules every day. Two AI agents run it together:
 
-**How it works, from start to end**
+- **The assistant** answers questions from the files, makes documents and keeps a to-do list, in a chat page.
+- **The IT agent** (Hermes) looks after the laptop, answers tickets and builds new features. I approve and test everything from my phone.
 
-1. A new file goes into an inbox folder. A script notices it, reads it and adds it to the search.
-2. The person opens a page in the browser, at home or outside, and signs in.
-3. They ask a question in the chat. The assistant searches the files and answers with the source.
-4. It can also do small office jobs, such as finding, renaming and filling in files.
-5. Every night, scripts make a backup.
-
-**What's in each version**
+When something breaks, or the user has an idea, they say so in the chat. It becomes a ticket, the IT agent works out what to do, I press Approve, it gets built and tested, and the user is told.
 
 | Part | What it does | Small version | Full version |
 |---|---|---|---|
 | Answers with a source and a quote | Shows where every answer comes from | Yes | Yes |
+| Page in the browser | Where you ask | One question at a time | Saved chats, files, a to-do list and news |
 | Ollama | Runs AI models on the computer itself | Yes | Yes |
-| Page in the browser | Where you ask | One question at a time | Several saved chats, and files you can edit |
-| Ubuntu and Docker | Run the laptop as a small server, with each app in its own box | No | Yes |
-| CasaOS | A home screen in the browser, with a tile for each app | No | Yes |
-| n8n and an AI assistant | Does the chat and the small jobs | No | Yes |
-| My own scripts | New files, backups and accuracy tests | Only the accuracy test | Yes |
-| Cloudflare Tunnel and sign-in | Opens the page safely from outside | No | Yes |
+| New files | Added to the search | When you press the button | By themselves |
+| Assistant in n8n | Office work, such as filling in Word and Excel files | No | Yes |
+| IT agent | Tickets, repairs, new features, documentation | No | Yes |
+| Telegram | Where I approve and talk to the IT agent | No | Yes. The user's own chat comes next |
+| Ubuntu, Docker and CasaOS | Run it all as a small server with a home screen | No | Yes |
+| Cloudflare Tunnel and two sign-ins | Opens the page safely from outside | No | Yes |
 
-**How the full version is kept safe:** from outside, you sign in at Cloudflare first, then again on the page. The most private folder has its own password. After three wrong tries it locks and tells me. The tunnel only opens after a script has checked that the sign-in is there.
+**One big difference:** here, everything runs on your computer. In the full version, the assistant uses an online model, and the owner of the documents agreed to that.
 
-**One big difference:** here, everything runs on your computer. In the full version, the chat assistant uses an online model, and the owner of the documents agreed to that.
+### [How the full version works, step by step, with every tool](FULL-VERSION.md)
 
-You can't download the full version here. It was made for one person and works with private documents.
+You can't download it here, because it was made for one person and works with private documents.
 
 ## Does it get the answers right?
 
