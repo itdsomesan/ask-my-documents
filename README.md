@@ -1,4 +1,4 @@
-# RAG demo
+# Ask my documents
 
 > **Still testing.** This version works on three short example documents. I'm testing a simpler one that opens in your browser, on Windows, Linux and Mac.
 
