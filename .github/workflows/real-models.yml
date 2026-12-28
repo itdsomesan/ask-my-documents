@@ -1,0 +1,55 @@
+# Every question with the real models, on ordinary computers without a graphics card. Started by hand.
+name: Real models
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: Which computers and models
+        default: '[{"os":"ubuntu-latest","model":"qwen3:8b"},{"os":"ubuntu-latest","model":"qwen3:4b"},{"os":"windows-latest","model":"qwen3:4b"},{"os":"macos-latest","model":"qwen3:4b"}]'
+permissions:
+  contents: read
+jobs:
+  ask:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.runs) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    env:
+      CHAT: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ollama (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          free -h; nproc
+          curl -fsSL https://ollama.com/install.sh | sh
+          (OLLAMA_MAX_LOADED_MODELS=1 nohup ollama serve > ollama.log 2>&1 &)
+      - name: Install Ollama (Mac)
+        if: runner.os == 'macOS'
+        run: brew install ollama && (nohup ollama serve > ollama.log 2>&1 &)
+      - name: Install Ollama (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          winget install --id Ollama.Ollama --silent --accept-source-agreements --accept-package-agreements
+          echo "$env:LOCALAPPDATA\Programs\Ollama" >> $env:GITHUB_PATH
+          Start-Process "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" serve -WindowStyle Hidden
+      - name: Wait until Ollama answers
+        shell: bash
+        run: for i in $(seq 60); do curl -s http://127.0.0.1:11434/api/version && exit 0; sleep 2; done; exit 1
+      - run: ollama pull bge-m3
+      - run: ollama pull ${{ matrix.model }}
+      - run: python rag.py index
+      - run: python evaluate.py questions.json answers.json
+      - name: Say why it stopped (Linux)
+        if: failure() && runner.os == 'Linux'
+        run: free -h; sudo dmesg | grep -iE 'out of memory|oom' | tail -5; tail -20 ollama.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: answers-${{ runner.os }}-${{ strategy.job-index }}
+          path: answers.json

@@ -4,14 +4,18 @@ python3 rag.py index               read the documents and build the index
 python3 rag.py ask "question"      answer with sources, or say that the documents do not cover it
 python3 rag.py search "question"   show the passages only, without an answer
 """
-import hashlib, json, math, os, re, sqlite3, sys, urllib.request
+import hashlib, http.client, json, math, os, re, sqlite3, sys, urllib.error, urllib.request, zipfile
+from xml.etree import ElementTree
 
-DOCS = os.environ.get("DOCS", "samples")
-DATA = os.environ.get("DATA", "data")
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.environ.get("DOCS", os.path.join(HERE, "samples"))
+DATA = os.environ.get("DATA", os.path.join(HERE, "data"))
 OLLAMA = os.environ.get("OLLAMA", "http://127.0.0.1:11434")
 EMBED = os.environ.get("EMBED", "bge-m3")
-CHAT = os.environ.get("CHAT", "qwen3:8b")
+CHAT = os.environ.get("CHAT", "qwen3:4b")
 MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.42"))  # below this, nothing in the documents is close enough
+KINDS = (".md", ".txt", ".pdf", ".docx")
+SKIPPED = []     # files from the last index that gave no text, with the reason
 SIZE, OVERLAP, TOP = 1000, 150, 6
 NONE = "I can't find this in the documents."
 RULES = (
@@ -40,10 +44,25 @@ SHAPE = {
 STOP = set("the a an of to in is are and or for on what which how do does i we it with be can should when where who why that this at by from my our you your if".split())
 
 
+class Problem(Exception):
+    """Something the person can fix. The text says what to do."""
+
+
 def post(path, body):
     request = urllib.request.Request(OLLAMA + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=300) as reply:
-        return json.load(reply)
+    try:
+        with urllib.request.urlopen(request, timeout=900) as reply:
+            return json.load(reply)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            raise Problem("The model %s isn't on this computer yet. Run: ollama pull %s" % (body.get("model"), body.get("model")))
+        raise Problem("Ollama couldn't answer: " + error.read().decode(errors="replace")[:200])
+    except TimeoutError:
+        raise Problem("Ollama took more than 15 minutes. Try the lighter model.")
+    except (ConnectionResetError, BrokenPipeError, http.client.HTTPException):
+        raise Problem("Ollama stopped in the middle of the answer. Most often the model is too big for this computer's memory. Close other programs, or pick the lighter model.")
+    except OSError:
+        raise Problem("Ollama isn't running. Install it from ollama.com, open it, and try again.")
 
 
 def embed(texts):
@@ -57,8 +76,27 @@ def embed(texts):
 
 def pages(path):
     """Yield (place, text) for one file. PDFs need the optional package pypdf."""
-    if path.lower().endswith(".pdf"):
-        from pypdf import PdfReader
+    if path.lower().endswith(".docx"):
+        w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+        with zipfile.ZipFile(path) as z:
+            body = ElementTree.fromstring(z.read("word/document.xml"))
+        place, lines = "start", []
+        for p in body.iter(w + "p"):
+            line = "".join(t.text or "" for t in p.iter(w + "t")).strip()
+            style = p.find(w + "pPr/" + w + "pStyle")
+            if line and style is not None and style.get(w + "val", "").lower().startswith(("heading", "title")):
+                if lines:
+                    yield place, "\n".join(lines)
+                place, lines = line, []
+            if line:
+                lines.append(line)
+        if lines:
+            yield place, "\n".join(lines)
+    elif path.lower().endswith(".pdf"):
+        try:
+            from pypdf import PdfReader
+        except ImportError:
+            raise Problem("PDF files need one extra package. Run: pip install pypdf")
         for number, page in enumerate(PdfReader(path).pages, 1):
             yield "page %d" % number, page.extract_text() or ""
     else:
@@ -72,7 +110,7 @@ def pages(path):
 
 def title(path):
     """The first heading of a text file, otherwise the file name. It goes with every passage, so none of them loses its subject."""
-    if not path.lower().endswith(".pdf"):
+    if path.lower().endswith((".md", ".txt")):
         with open(path, encoding="utf-8", errors="replace") as f:
             for line in f:
                 if line.startswith("# "):
@@ -105,6 +143,9 @@ def chunks(text):
 
 
 def index():
+    if not os.path.isdir(DOCS):
+        raise Problem("There is no folder called " + DOCS)
+    SKIPPED.clear()
     os.makedirs(DATA, exist_ok=True)
     kept = sqlite3.connect(os.path.join(DATA, "cache.db"))
     kept.execute("create table if not exists vectors(hash text primary key, vector text)")
@@ -117,13 +158,23 @@ def index():
     rows = []
     for folder, _, names in sorted(os.walk(DOCS)):
         for name in sorted(names):
-            if name.lower().endswith((".md", ".txt", ".pdf")) and not name.startswith("."):
+            if name.lower().endswith(KINDS) and not name.startswith((".", "~$")):
                 path = os.path.join(folder, name)
                 name_of = title(path)
-                for place, text in pages(path):
-                    rows += [(os.path.relpath(path, DOCS), place, name_of, piece) for piece in chunks(text)]
+                before, why = len(rows), "no text in it. If it is a scan, it needs text recognition first"
+                try:
+                    for place, text in pages(path):
+                        rows += [(os.path.relpath(path, DOCS), place, name_of, piece) for piece in chunks(text)]
+                except Problem as problem:
+                    why = str(problem)
+                except Exception:     # one broken file must not stop the others
+                    del rows[before:]
+                    why = "it couldn't be opened. It may be damaged or locked with a password"
+                if len(rows) == before:
+                    SKIPPED.append((os.path.relpath(path, DOCS), why))
     if not rows:
-        sys.exit("No text found in " + DOCS)
+        db.close()
+        raise Problem("No text found in %s. It reads Word, PDF, .txt and .md files." % DOCS + "".join("\n- %s: %s" % s for s in SKIPPED))
     # A passage that has not changed keeps its vector, so indexing again is quick.
     texts = [name_of + "\n" + text for _, _, name_of, text in rows]
     marks = [hashlib.sha256((EMBED + "\n" + t).encode()).hexdigest() for t in texts]
@@ -149,7 +200,7 @@ def search(question, top=TOP):
     """Find passages by meaning and by words, and join both lists (reciprocal rank fusion)."""
     path = os.path.join(DATA, "index.db")
     if not os.path.exists(path):
-        sys.exit("There is no index yet. Run: python3 rag.py index")
+        raise Problem("The documents haven't been read yet. Run: python3 rag.py index")
     db = sqlite3.connect(path)
     asked = embed([question])[0]
     rows = {r[0]: r for r in db.execute("select id,file,place,title,text,vector from passages")}
@@ -222,6 +273,8 @@ def checked(question, point, found):
 def main(args):
     if args == ["index"]:
         print(index(), "passages indexed")
+        for name, why in SKIPPED:
+            print("Left out: %s: %s" % (name, why))
     elif len(args) == 2 and args[0] == "search":
         best, found = search(args[1])
         print("Best match: %.2f" % best)
@@ -240,4 +293,8 @@ def main(args):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.stdout.reconfigure(encoding="utf-8")     # Windows would stop at some letters
+    try:
+        main(sys.argv[1:])
+    except Problem as problem:
+        sys.exit(str(problem))

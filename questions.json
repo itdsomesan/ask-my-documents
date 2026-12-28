@@ -16,5 +16,14 @@
   {"q": "Where do used granules go?", "file": "workshop-rules.md", "must": ["metal"]},
   {"q": "How do I clean the plate on the WP-50?", "none": true},
   {"q": "What do I do with fault E1 on the WP-50?", "none": true},
-  {"q": "What colour is the start button on the WP-50?", "none": true}
+  {"q": "What colour is the start button on the WP-50?", "none": true},
+  {"q": "How long do I wait before I touch the plate on the WP-20?", "file": "widget-press-manual.md", "must": ["10"], "new": true},
+  {"q": "What does fault E3 mean on the WP-20?", "file": "widget-press-manual.md", "must": ["sensor", "dirty"], "new": true},
+  {"q": "After what time is nobody allowed to work alone on a press?", "file": "workshop-rules.md", "must": ["18"], "new": true},
+  {"q": "How long does the oil on the WP-50 need to warm up?", "file": "widget-press-large-manual.md", "must": ["4"], "new": true},
+  {"q": "How long do the granules stay on the oil?", "file": "workshop-rules.md", "must": ["15"], "new": true},
+  {"q": "Can I press thin plastic on the WP-50?", "file": "widget-press-large-manual.md", "must": ["not"], "new": true},
+  {"q": "What does fault E3 mean on the WP-50?", "none": true, "new": true},
+  {"q": "How much does the WP-20 weigh?", "none": true, "new": true},
+  {"q": "Who is the manager of the workshop?", "none": true, "new": true}
 ]

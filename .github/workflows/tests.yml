@@ -1,0 +1,34 @@
+name: Tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pypdf
+      - run: python -m unittest discover -v tests
+      - name: The start file opens the page (Windows)
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        shell: pwsh
+        env: {NO_BROWSER: "1"}
+        run: |
+          $p = Start-Process cmd -ArgumentList '/c','start-windows.bat' -PassThru
+          $ok = $false
+          foreach ($i in 1..45) { try { if ((Invoke-WebRequest http://127.0.0.1:8765/ -UseBasicParsing).Content -match 'Ask my documents') { $ok = $true; break } } catch {}; Start-Sleep 1 }
+          taskkill /T /F /PID $p.Id | Out-Null
+          if (-not $ok) { throw 'the page did not open' }
+      - name: The start file opens the page (Mac and Linux)
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
+        env: {NO_BROWSER: "1"}
+        run: |
+          ./start-mac-linux.command & p=$!
+          for i in $(seq 45); do curl -s http://127.0.0.1:8765/ | grep -q 'Ask my documents' && { kill $p; exit 0; }; sleep 1; done; exit 1

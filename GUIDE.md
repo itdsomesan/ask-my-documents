@@ -1,4 +1,8 @@
-# Build it step by step
+# How it's built, step by step
+
+Just want to use it? The [first page](README.md) is enough. This guide is for people who want to understand it or build their own.
+
+The commands are for Mac and Linux. On Windows, type `python` instead of `python3`.
 
 Each step says what to do, how to see that it worked, and the mistake to avoid. The mistakes are real ones, made while building a larger system in the same way.
 
@@ -18,12 +22,12 @@ Install Ollama from its own website, then:
 
 ```bash
 ollama pull bge-m3
-ollama pull qwen3:8b
+ollama pull qwen3:4b
 ```
 
 **It worked if** `ollama list` shows both.
 
-> **Mistake to avoid:** picking the smallest model because it is fast. A small model gave a wrong legal duty in good English. Start with the bigger one and only go smaller if the test in step 6 stays good.
+> **Mistake to avoid:** trusting a small model because it is fast. In another project, a small model gave a wrong legal duty in good English. Run the test in step 6 with your own documents. If the score is low and you have 16 GB of memory, try the bigger one: `ollama pull qwen3:8b`, then set `CHAT` to `qwen3:8b`.
 
 > **Mistake to avoid:** expecting speed from a small graphics card. qwen3:8b needs about 7.5 GB while it runs. On a card with 4 GB half of it runs on the processor, and an answer takes 20 to 40 seconds. That is normal, not a fault.
 
@@ -31,10 +35,10 @@ ollama pull qwen3:8b
 
 ```bash
 python3 rag.py index
-python3 rag.py ask "What do visitors have to wear?"
+python3 rag.py ask "Can I use water to clean the plate?"
 ```
 
-**It worked if** you get the yellow vest with a source and a quote.
+**It worked if** it says never to use water, with a source and a quote.
 
 > **Mistake to avoid:** starting with your own documents. If something is wrong, you cannot tell whether it is the code or the files.
 
@@ -47,9 +51,16 @@ export DOCS=~/my-documents DATA=~/my-index
 python3 rag.py index
 ```
 
+On Windows, in PowerShell:
+
+```powershell
+$env:DOCS="$HOME\my-documents"; $env:DATA="$HOME\my-index"
+python rag.py index
+```
+
 **It worked if** the number of passages looks right: roughly three or four for each full page of text.
 
-> **Mistake to avoid:** a file that gives no text. A scanned PDF is a picture. It is indexed as nothing, and later the system says "I can't find this" although the document is there. Scans need text recognition first.
+> **Mistake to avoid:** a file that gives no text. A scanned PDF is a picture. The first version read it as nothing and said so nowhere. Now it lists every file it left out, and why. Scans need text recognition first.
 
 > **Mistake to avoid:** putting your documents inside the project folder. One careless commit and they are on GitHub. This is why `DOCS` and `DATA` point somewhere else.
 
@@ -121,9 +132,10 @@ This demo is for one person. For more, you need to add these yourself:
 
 | You see | Reason | Do this |
 |---|---|---|
-| `Connection refused` | Ollama is not running | Start Ollama |
-| `model not found` | The model is not downloaded | `ollama pull` with that name |
-| `There is no index yet` | Step 2 was skipped, or `DATA` points elsewhere | `python3 rag.py index` |
+| `Ollama isn't running` | It's closed, or not installed | Open Ollama |
+| `Ollama stopped in the middle` | The model is too big for the memory | Close other programs, or use the lighter model |
+| `The model ... isn't on this computer yet` | The model is not downloaded | `ollama pull` with that name |
+| `The documents haven't been read yet` | Step 2 was skipped, or `DATA` points elsewhere | `python3 rag.py index` |
 | `No text found` | Wrong folder, or only scans | Check `DOCS`, open one file |
 | Always "I can't find this" | The file gave no text, or the words are too different | Step 4 |
 | "point(s) left out" | A check refused the answer | Look at the source yourself |
