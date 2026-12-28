@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import rag
 
 PORT = int(os.environ.get("PORT", "8765"))
-MODELS = {"qwen3:4b": "Lighter. For a computer with 8 GB of memory", "qwen3:8b": "Bigger, still being tested. For 16 GB of memory or more"}
+MODELS = {"qwen3:4b": "Lighter. For a computer with 8 GB of memory", "qwen3:8b": "Bigger and slower. For 16 GB of memory or more"}
 CHOICE = os.path.join(rag.DATA, "choice.json")
 work, state = threading.Lock(), {"busy": "", "error": "", "done": ""}
 

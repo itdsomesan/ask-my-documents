@@ -1,5 +1,6 @@
 """The page and the file reading, without Ollama."""
-import http.client, json, os, shutil, socket, sys, tempfile, threading, time, unittest, zipfile
+import http.client, json, os, re, shutil, socket, sys, tempfile, threading, time, unittest, urllib.error, zipfile
+from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import app, rag
 
@@ -93,10 +94,49 @@ class App(unittest.TestCase):
             rag.OLLAMA = was
             door.close()
 
+    def test_every_kind_of_failure_gets_the_right_advice(self):
+        rag.post = self.was[0]
+        stopped, off, slow = "too big for this computer's memory", "Ollama isn't running", "more than 15 minutes"
+        cases = [(ConnectionResetError(), stopped), (ConnectionAbortedError(), stopped), (BrokenPipeError(), stopped),
+                 (ConnectionRefusedError(), off), (TimeoutError(), slow)]
+        for error, advice in cases:
+            for raised in (error, urllib.error.URLError(error)):
+                with self.subTest(error=repr(raised)), mock.patch("urllib.request.urlopen", side_effect=raised):
+                    with self.assertRaises(rag.Problem) as caught:
+                        rag.embed(["x"])
+                    self.assertIn(advice, str(caught.exception))
+
     def test_other_websites_are_refused(self):
         self.assertEqual(self.call("/state", Host="evil.example")[0], 403)
         self.assertEqual(self.call("/ask", {"question": "x"}, Origin="https://evil.example")[0], 403)
         self.assertEqual(self.call("/ask", {"question": "x"}, **{"Content-Type": "text/plain"})[0], 403)
+
+    def test_only_this_computer_can_open_it(self):
+        with mock.patch("app.ThreadingHTTPServer") as server, mock.patch.dict(os.environ, NO_BROWSER="1"), mock.patch("builtins.print"):
+            app.main()
+        self.assertEqual(server.call_args[0][0][0], "127.0.0.1")
+
+    def test_the_only_address_it_calls_is_ollama_on_this_computer(self):
+        self.assertTrue(os.environ.get("OLLAMA") or rag.OLLAMA == "http://127.0.0.1:11434")
+        calls = 0
+        for module in (app, rag):
+            with open(module.__file__, encoding="utf-8") as f:
+                text = f.read()
+            for start in re.findall(r"urllib\.request\.(?:Request|urlopen)\(([\w.]+)", text):
+                self.assertIn(start, ("OLLAMA", "rag.OLLAMA", "request"))
+                calls += 1
+            self.assertNotRegex(text, r"\b(requests|socket|smtplib|ftplib|subprocess)\b(?=[.,\n])")
+        self.assertGreaterEqual(calls, 4)
+
+    def test_it_never_changes_your_documents(self):
+        self.word("note.docx", (False, "Bake the rye bread for 40 minutes, then let it cool."))
+        path = os.path.join(self.docs, "note.docx")
+        with open(path, "rb") as f:
+            before = f.read()
+        self.read_folder()
+        with open(path, "rb") as f:
+            self.assertEqual(f.read(), before)
+        self.assertEqual(os.listdir(self.docs), ["note.docx"])
 
     def test_pdf(self):
         try:

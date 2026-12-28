@@ -119,8 +119,9 @@ python3 evaluate.py my-questions.json
 
 ## 7. Before other people use it
 
-This demo is for one person. For more, you need to add these yourself:
+This demo is for one person, on their own computer. It only listens on `127.0.0.1`, which is that computer. Don't change that address, and don't open it up as it is: it has no password, so anyone with the link could ask about your documents. A tunnel is fine only with a sign-in in front of it. Put the sign-in there first, check from another network that it asks you, and only then open the tunnel. For more people, you need to add these yourself:
 
+- **Encryption.** Use HTTPS, so nobody on the way can read the questions and answers. The index in `data` is a readable copy of your documents, so protect it like the originals.
 - **Sign-in and access rights.** Filter by rights before the search, not after it. Otherwise locked passages take up the places and people get "I can't find this" for no visible reason.
 - **Follow-up questions.** "And for the other one?" means nothing to a search. Write the question out in full first.
 - **"What is in these files?"** Six passages cannot answer that. Use the list of file names instead.

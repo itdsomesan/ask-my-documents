@@ -57,12 +57,13 @@ def post(path, body):
         if error.code == 404:
             raise Problem("The model %s isn't on this computer yet. Run: ollama pull %s" % (body.get("model"), body.get("model")))
         raise Problem("Ollama couldn't answer: " + error.read().decode(errors="replace")[:200])
-    except TimeoutError:
-        raise Problem("Ollama took more than 15 minutes. Try the lighter model.")
-    except (ConnectionResetError, BrokenPipeError, http.client.HTTPException):
+    except (OSError, http.client.HTTPException) as error:
+        cause = getattr(error, "reason", error)  # urllib wraps some errors in its own, and Windows names a dropped line differently
+        if isinstance(cause, TimeoutError):
+            raise Problem("Ollama took more than 15 minutes. Try the lighter model.")
+        if not isinstance(cause, (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, http.client.HTTPException)):
+            raise Problem("Ollama isn't running. Install it from ollama.com, open it, and try again.")
         raise Problem("Ollama stopped in the middle of the answer. Most often the model is too big for this computer's memory. Close other programs, or pick the lighter model.")
-    except OSError:
-        raise Problem("Ollama isn't running. Install it from ollama.com, open it, and try again.")
 
 
 def embed(texts):

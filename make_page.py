@@ -82,7 +82,7 @@ pre{white-space:pre-wrap;font:15px/1.5 system-ui,sans-serif;color:#b4c4cc;margin
 </style></head><body><main>
 <h1>Ask my documents</h1>
 <p>Ask a question about your own files. Every answer shows where it comes from, and if the files don't say, it tells you so. <a href="https://github.com/itdsomesan/ask-my-documents">See the whole project</a></p>
-<p>This page shows real answers, recorded on %(date)s with the model %(model)s. The documents are made up. To ask your own questions, run it on your computer.</p>
+<p>This page shows real answers, recorded on %(date)s with the model %(model)s. The documents are made up. To ask your own questions, run it on your computer. This is the small version of <a href="https://github.com/itdsomesan/ask-my-documents#the-full-version-i-built">a bigger system</a>.</p>
 <h2>Tap a question</h2>
 <p>%(right)d of the %(n)d were right. The trick questions have no answer in the documents, so the right reply is "I can't find this".</p>
 %(items)s

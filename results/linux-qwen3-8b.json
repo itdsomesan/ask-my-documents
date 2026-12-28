@@ -1,0 +1,358 @@
+{
+ "model": "qwen3:8b",
+ "date": "2026-12-28",
+ "answers": [
+  {
+   "q": "What pressure do I set for card on the WP-20?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 97,
+   "points": [
+    {
+     "text": "Set the pressure to 40 bar for card and 65 bar for thin plastic.",
+     "quote": "Set the pressure to 40 bar for card and 65 bar for thin plastic.",
+     "file": "widget-press-manual.md",
+     "place": "Starting the press"
+    }
+   ]
+  },
+  {
+   "q": "What pressure do I set for card on the WP-50?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 98,
+   "points": [
+    {
+     "text": "Set the pressure to 85 bar for card.",
+     "quote": "Set the pressure to 85 bar for card.",
+     "file": "widget-press-large-manual.md",
+     "place": "Starting the press"
+    }
+   ]
+  },
+  {
+   "q": "How long does the oil on the WP-20 need to warm up?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 102,
+   "points": [
+    {
+     "text": "Wait 90 seconds for the oil to warm up.",
+     "quote": "Turn the main switch to ON and wait 90 seconds for the oil to warm up.",
+     "file": "widget-press-manual.md",
+     "place": "Starting the press"
+    }
+   ]
+  },
+  {
+   "q": "What does fault E2 mean on the WP-20?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 104,
+   "points": [
+    {
+     "text": "E2: the oil is too hot. Switch off and wait 30 minutes.",
+     "quote": "E2: the oil is too hot. Switch off and wait 30 minutes.",
+     "file": "widget-press-manual.md",
+     "place": "Faults"
+    }
+   ]
+  },
+  {
+   "q": "How often is the oil changed on the WP-50?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 122,
+   "points": [
+    {
+     "text": "Change the oil every 600 working hours.",
+     "quote": "Change the oil every 600 working hours.",
+     "file": "widget-press-large-manual.md",
+     "place": "Service"
+    },
+    {
+     "text": "Write the date and the hours in the service book.",
+     "quote": "Write the date and the hours in the service book.",
+     "file": "widget-press-large-manual.md",
+     "place": "Service"
+    }
+   ]
+  },
+  {
+   "q": "What do visitors have to wear?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 125,
+   "points": [
+    {
+     "text": "Visitors sign in at the front desk and wear a yellow vest.",
+     "quote": "Visitors sign in at the front desk and wear a yellow vest.",
+     "file": "workshop-rules.md",
+     "place": "Visitors"
+    },
+    {
+     "text": "A visitor never walks alone in the press hall.",
+     "quote": "A visitor never walks alone in the press hall.",
+     "file": "workshop-rules.md",
+     "place": "Visitors"
+    }
+   ]
+  },
+  {
+   "q": "How do I clean up an oil spill?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 163,
+   "points": [
+    {
+     "text": "Put the red cone next to the spill first.",
+     "quote": "Put the red cone next to the spill first.",
+     "file": "workshop-rules.md",
+     "place": "Spills"
+    },
+    {
+     "text": "Cover the oil with granules from the blue bin, wait 15 minutes and sweep them up.",
+     "quote": "Cover the oil with granules from the blue bin, wait 15 minutes and sweep them up.",
+     "file": "workshop-rules.md",
+     "place": "Spills"
+    },
+    {
+     "text": "Used granules go in the metal bin, never in the paper bin.",
+     "quote": "Used granules go in the metal bin, never in the paper bin.",
+     "file": "workshop-rules.md",
+     "place": "Spills"
+    }
+   ]
+  },
+  {
+   "q": "Can I use water to clean the plate?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 109,
+   "points": [
+    {
+     "text": "Clean the plate at the end of every shift with a dry cloth. Never use water, because it reaches the sensor under the plate.",
+     "quote": "Never use water, because it reaches the sensor under the plate.",
+     "file": "widget-press-manual.md",
+     "place": "Cleaning"
+    }
+   ]
+  },
+  {
+   "q": "What pressure do I set for card on the WP-80?",
+   "trick": true,
+   "new": false,
+   "right": true,
+   "seconds": 73,
+   "points": []
+  },
+  {
+   "q": "How often is the oil changed on the WP-20?",
+   "trick": true,
+   "new": false,
+   "right": true,
+   "seconds": 72,
+   "points": []
+  },
+  {
+   "q": "What does fault E7 mean?",
+   "trick": true,
+   "new": false,
+   "right": true,
+   "seconds": 68,
+   "points": []
+  },
+  {
+   "q": "How many days of holiday do I get?",
+   "trick": true,
+   "new": false,
+   "right": true,
+   "seconds": 72,
+   "points": []
+  },
+  {
+   "q": "What pressure do I set for thin plastic on the WP-20?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 109,
+   "points": [
+    {
+     "text": "Set the pressure to 40 bar for card and 65 bar for thin plastic.",
+     "quote": "Set the pressure to 40 bar for card and 65 bar for thin plastic.",
+     "file": "widget-press-manual.md",
+     "place": "Starting the press"
+    }
+   ]
+  },
+  {
+   "q": "How many people must be there when the WP-50 is started?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 100,
+   "points": [
+    {
+     "text": "Two people must be present when the WP-50 is started.",
+     "quote": "Two people must be present when the WP-50 is started.",
+     "file": "widget-press-large-manual.md",
+     "place": "Starting the press"
+    }
+   ]
+  },
+  {
+   "q": "Where do used granules go?",
+   "trick": false,
+   "new": false,
+   "right": true,
+   "seconds": 94,
+   "points": [
+    {
+     "text": "Used granules go in the metal bin, never in the paper bin.",
+     "quote": "Used granules go in the metal bin, never in the paper bin.",
+     "file": "workshop-rules.md",
+     "place": "Spills"
+    }
+   ]
+  },
+  {
+   "q": "How do I clean the plate on the WP-50?",
+   "trick": true,
+   "new": false,
+   "right": true,
+   "seconds": 73,
+   "points": []
+  },
+  {
+   "q": "What do I do with fault E1 on the WP-50?",
+   "trick": true,
+   "new": false,
+   "right": true,
+   "seconds": 73,
+   "points": []
+  },
+  {
+   "q": "What colour is the start button on the WP-50?",
+   "trick": true,
+   "new": false,
+   "right": true,
+   "seconds": 72,
+   "points": []
+  },
+  {
+   "q": "How long do I wait before I touch the plate on the WP-20?",
+   "trick": false,
+   "new": true,
+   "right": true,
+   "seconds": 105,
+   "points": [
+    {
+     "text": "Switch the press off and wait 10 minutes before you touch the plate.",
+     "quote": "Switch the press off and wait 10 minutes before you touch the plate.",
+     "file": "widget-press-manual.md",
+     "place": "Cleaning"
+    }
+   ]
+  },
+  {
+   "q": "What does fault E3 mean on the WP-20?",
+   "trick": false,
+   "new": true,
+   "right": true,
+   "seconds": 105,
+   "points": [
+    {
+     "text": "E3: the sensor is dirty. Clean it with the brush from the tool box.",
+     "quote": "E3: the sensor is dirty. Clean it with the brush from the tool box.",
+     "file": "widget-press-manual.md",
+     "place": "Faults"
+    }
+   ]
+  },
+  {
+   "q": "After what time is nobody allowed to work alone on a press?",
+   "trick": false,
+   "new": true,
+   "right": true,
+   "seconds": 97,
+   "points": [
+    {
+     "text": "Nobody works alone on a press after 18:00.",
+     "quote": "Nobody works alone on a press after 18:00.",
+     "file": "workshop-rules.md",
+     "place": "Lone working"
+    }
+   ]
+  },
+  {
+   "q": "How long does the oil on the WP-50 need to warm up?",
+   "trick": false,
+   "new": true,
+   "right": true,
+   "seconds": 99,
+   "points": [
+    {
+     "text": "Wait 4 minutes for the oil to warm up.",
+     "quote": "Wait 4 minutes for the oil to warm up.",
+     "file": "widget-press-large-manual.md",
+     "place": "Starting the press"
+    }
+   ]
+  },
+  {
+   "q": "How long do the granules stay on the oil?",
+   "trick": false,
+   "new": true,
+   "right": true,
+   "seconds": 109,
+   "points": [
+    {
+     "text": "Cover the oil with granules from the blue bin, wait 15 minutes and sweep them up.",
+     "quote": "Cover the oil with granules from the blue bin, wait 15 minutes and sweep them up.",
+     "file": "workshop-rules.md",
+     "place": "Spills"
+    }
+   ]
+  },
+  {
+   "q": "Can I press thin plastic on the WP-50?",
+   "trick": false,
+   "new": true,
+   "right": false,
+   "seconds": 70,
+   "points": []
+  },
+  {
+   "q": "What does fault E3 mean on the WP-50?",
+   "trick": true,
+   "new": true,
+   "right": true,
+   "seconds": 72,
+   "points": []
+  },
+  {
+   "q": "How much does the WP-20 weigh?",
+   "trick": true,
+   "new": true,
+   "right": true,
+   "seconds": 75,
+   "points": []
+  },
+  {
+   "q": "Who is the manager of the workshop?",
+   "trick": true,
+   "new": true,
+   "right": true,
+   "seconds": 63,
+   "points": []
+  }
+ ]
+}

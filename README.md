@@ -2,6 +2,8 @@
 
 You have a folder full of manuals and rules, and nobody remembers which file has the answer. Ask in your own words, and get the answer with the file it came from. If the files don't say, it tells you so.
 
+> **This is the small version.** It does one thing: answers questions from your files, on your own computer. It comes from a bigger system with chats, sign-in and outside access. [See the full version](#the-full-version-i-built).
+
 ### [▶ See real answers](https://itdsomesan.github.io/ask-my-documents/)
 
 Nothing to install. It works on a phone too.
@@ -10,7 +12,7 @@ Nothing to install. It works on a phone too.
 
 > **Real or made up?** The program works and the answers are real, recorded as they came. The three example documents are made up.
 
-> **Where it stands:** Ready to try with the lighter model, checked on Windows, Linux and Mac. The bigger model is still being tested.
+> **Where it stands:** Ready to try. The lighter model was checked on Windows, Linux and Mac, and the bigger one on Linux.
 
 ## The problem
 
@@ -47,6 +49,58 @@ Every answer shows the file and the exact words. If the words aren't really in t
 
 Windows may ask if you trust the file, because it came from the internet. It's ten short lines, and you can open it in Notepad to read it first.
 
+## Is it safe?
+
+Yes, for one person on their own computer. It isn't made to be put online.
+
+**What protects you**
+
+- Your documents and questions stay on your computer. It only uses the internet to download the models and the PDF reader.
+- Only your own computer can open the page. Your phone, or someone else on your Wi-Fi, can't.
+- Other websites open in your browser can't use it.
+- It only reads your documents. It never changes, sends or deletes them.
+
+**What to be careful with**
+
+- **There is no password.** Anyone using your computer can open it while it's running.
+- **It keeps a copy of the text** in a folder called `data`, next to the program. That copy isn't locked. Delete the `data` folder when you no longer need it.
+- **Don't put it on the internet or a shared network as it is.** That needs a sign-in, encryption and rules about who sees which file. [The full version](#the-full-version-i-built) has those. This one doesn't.
+- **Only use documents you're allowed to use.** Leave out files with people's names, health or pay.
+- **Check important answers in the document itself.** The AI can still misunderstand a real quote.
+
+The web page with the real answers is separate. It only shows the three made-up documents, and nobody can reach your files through it.
+
+## The full version I built
+
+I built the full version on a laptop, for someone who works with a lot of manuals and rules every day.
+
+**How it works, from start to end**
+
+1. A new file goes into an inbox folder. A script notices it, reads it and adds it to the search.
+2. The person opens a page in the browser, at home or outside, and signs in.
+3. They ask a question in the chat. The assistant searches the files and answers with the source.
+4. It can also do small office jobs, such as finding, renaming and filling in files.
+5. Every night, scripts make a backup.
+
+**What's in each version**
+
+| Part | What it does | Small version | Full version |
+|---|---|---|---|
+| Answers with a source and a quote | Shows where every answer comes from | Yes | Yes |
+| Ollama | Runs AI models on the computer itself | Yes | Yes |
+| Page in the browser | Where you ask | One question at a time | Several saved chats, and files you can edit |
+| Ubuntu and Docker | Run the laptop as a small server, with each app in its own box | No | Yes |
+| CasaOS | A home screen in the browser, with a tile for each app | No | Yes |
+| n8n and an AI assistant | Does the chat and the small jobs | No | Yes |
+| My own scripts | New files, backups and accuracy tests | Only the accuracy test | Yes |
+| Cloudflare Tunnel and sign-in | Opens the page safely from outside | No | Yes |
+
+**How the full version is kept safe:** from outside, you sign in at Cloudflare first, then again on the page. The most private folder has its own password. After three wrong tries it locks and tells me. The tunnel only opens after a script has checked that the sign-in is there.
+
+**One big difference:** here, everything runs on your computer. In the full version, the chat assistant uses an online model, and the owner of the documents agreed to that.
+
+You can't download the full version here. It was made for one person and works with private documents.
+
 ## Does it get the answers right?
 
 I asked the same questions on different computers. Trick questions have no answer in the documents, so the right reply is "I can't find this".
@@ -54,6 +108,7 @@ I asked the same questions on different computers. Trick questions have no answe
 <!-- scores -->
 | Computer | Model | Questions right | Trick questions refused | Usual wait |
 |---|---|---|---|---|
+| Linux | qwen3:8b | 16 of 17 | 10 of 10 | 97 seconds |
 | Linux | qwen3:4b | 15 of 17 | 10 of 10 | 24 seconds |
 | Mac | qwen3:4b | 16 of 17 | 10 of 10 | 25 seconds |
 | Windows | qwen3:4b | 14 of 17 | 10 of 10 | 38 seconds |
@@ -61,7 +116,7 @@ I asked the same questions on different computers. Trick questions have no answe
 
 Every time it missed one, it said "I can't find this". It didn't make anything up in these runs. The same model gives slightly different answers on different computers.
 
-The bigger model, qwen3:8b, isn't in the table yet. It did well in an earlier, shorter test on a real laptop, and the longer test is still running.
+The bigger model, qwen3:8b, took about four times as long here and got one more right than the lighter one on the same system. One question more isn't enough to call it better, so start with the lighter one. The bigger one needs 16 GB of memory.
 
 These are ordinary computers without a graphics card, so they're slow. The documents are short and easy, so expect a lower score with your own. For anything that matters, open the file and check.
 
@@ -72,7 +127,7 @@ Only with the three made-up documents in this project.
 | | Earlier test | Latest test |
 |---|---|---|
 | Computer | A laptop with a small graphics card | GitHub's temporary Windows, Linux and Mac computers, no graphics card |
-| Model | The bigger one, qwen3:8b | The lighter one, qwen3:4b |
+| Model | The bigger one, qwen3:8b | The lighter one, qwen3:4b, on all three. The bigger one on Linux only |
 | Questions | 18, and 7 of them were trick questions | 27, and 10 of them were trick questions |
 | Result | 11 of 11 right, 7 of 7 trick questions refused | In the table above |
 
