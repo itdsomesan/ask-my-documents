@@ -75,9 +75,11 @@ The web page with the real answers is separate. It only shows the three made-up 
 I built the full version on a laptop, for someone who works with a lot of manuals and rules every day. Two AI agents run it together:
 
 - **The assistant** answers questions from the files, makes documents and keeps a to-do list, in a chat page.
-- **The IT agent** (Hermes) looks after the laptop, answers tickets and builds new features. I approve and test everything from my phone.
+- **Tom, the IT agent,** runs on Hermes. He looks after the laptop, answers tickets and builds new features.
 
-When something breaks, or the user has an idea, they say so in the chat. It becomes a ticket, the IT agent works out what to do, I press Approve, it gets built and tested, and the user is told.
+The user has no access to the setup, for safety. Anything technical becomes a ticket, and nothing new is built until I approve it in Tom's Telegram chat.
+
+When something breaks, or the user has an idea, they say so in the chat. Tom works out what to do, I press Approve, he builds it, I test it, and the user is told.
 
 | Part | What it does | Small version | Full version |
 |---|---|---|---|
