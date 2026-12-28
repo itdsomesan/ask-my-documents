@@ -1,5 +1,7 @@
 # RAG demo
 
+> **Still testing.** This version works on three short example documents. I'm testing a simpler one that opens in your browser, on Windows, Linux and Mac.
+
 Ask questions about your own documents and get answers with the source and a word-for-word quote. If the documents do not answer the question, it says so. Everything runs on your own computer: no cloud, no account, no cost per question.
 
 ```
