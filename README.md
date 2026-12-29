@@ -14,6 +14,11 @@ Nothing to install. It works on a phone too.
 
 > **Where it stands:** Ready to try. The lighter model was checked on Windows, Linux and Mac, and the bigger one on Linux.
 
+## What it's for, and what it's not
+
+- **Good for:** finding an answer in your own Word, PDF or text files, and seeing which file it came from.
+- **Not for:** scans, photos, spreadsheets or sharing with a team. If a wrong answer could hurt someone or cost money, open the file and read it yourself.
+
 ## The problem
 
 The answer is in a document somewhere, but finding it takes longer than asking a colleague. An online AI can read the files for you, but then they leave your computer, and it can make things up.
